@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build the claude.ai artifact copy of the portal from the repo: same files, page without its own html/head/body skeleton."""
+"""Build the claude.ai artifact copy of the portal from the repo: same files, page without its own html/head/body skeleton.
+
+NOTE: the repo's cnet-*.js files have people's emails and photos stripped (scripts/public_strip.py), and the people
+photos under img/cnet/ are not in the repo. Do not publish those files over the artifact's own copies."""
 import os, re, shutil, sys
 src = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = sys.argv[1]

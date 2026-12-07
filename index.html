@@ -6,8 +6,13 @@
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
 <title>BD Progress Portal</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="cnet.css">
+<link rel="stylesheet" href="projects.css">
+<link rel="stylesheet" href="calendar.css">
+<link rel="stylesheet" href="intel.css">
+<link rel="stylesheet" href="gameplan.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: fixed navy sidebar + fluid paper-white content; one view visible at a time, switched by hash token. */
 :root{
@@ -697,6 +702,13 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
 .phase .phase-head h2::before{content:"▾ ";color:var(--muted);font-size:.8em}
 .phase.collapsed .phase-head h2::before{content:"▸ "}
 
+.opp-card{display:block}
+.opp-sum{cursor:pointer;list-style:none;align-items:center}
+.opp-sum::-webkit-details-marker{display:none}
+.opp-sum h2::before{content:"\25B8\00A0";color:var(--muted);font-size:.8em}
+.opp-card[open] .opp-sum h2::before{content:"\25BE\00A0"}
+.opp-sum:hover h2{color:var(--accent)}
+.opp-sum:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
 .kv.drill{cursor:pointer;border-radius:4px}.kv.drill:hover{background:var(--bg)}
 .sublist{display:flex;flex-direction:column;gap:10px}
 .co{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 120px 40px;gap:12px;align-items:center;cursor:pointer}
@@ -1260,6 +1272,43 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
 #view-leadgen .pw-map .node.focus.dense text.label{fill:var(--hub-node)}
 @media (max-width:820px){ #view-leadgen .pw-map .stage{height:clamp(460px,72vh,700px)} }
 /* HUB MAP CSS END */
+/* OFFICE MAP CSS START */
+#omap{display:flex;flex-direction:column;gap:12px;--om-land:#E4ECF3;--om-line:#9DB2C9;--om-out:#F1F3F6;--om-lbl:#2E5F8A;--om-client:#13253D}
+:root[data-theme="dark"] #omap{--om-land:#1B2A40;--om-line:#3D5878;--om-out:#141C29;--om-lbl:#9DB7D5;--om-client:#7FB0E6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #omap{--om-land:#1B2A40;--om-line:#3D5878;--om-out:#141C29;--om-lbl:#9DB7D5;--om-client:#7FB0E6}}
+#omap .om-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+#omap .om-chips{display:inline-flex;flex-wrap:wrap;gap:6px}
+#omap .om-chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#omap .om-chip.om-on{background:#13253D;border-color:#13253D;color:#fff}
+:root[data-theme="dark"] #omap .om-chip.om-on{background:#2E5F8A;border-color:#2E5F8A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #omap .om-chip.om-on{background:#2E5F8A;border-color:#2E5F8A}}
+#omap .om-count{font-size:13px;color:var(--muted);margin-left:auto}
+#omap .om-stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#omSvg{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
+#omSvg:active{cursor:grabbing}
+#omap .om-legend svg{width:14px;height:18px;flex:none;overflow:visible}
+#omap .om-sea{fill:var(--card)}
+#omap .om-st{fill:var(--om-out);stroke:var(--om-line);stroke-width:1;stroke-opacity:.6;vector-effect:non-scaling-stroke}
+#omap .om-st.om-terr{fill:var(--om-land);stroke:var(--om-line);stroke-opacity:1}
+#omap .om-lbl{font-family:'Roboto Condensed','Barlow Condensed',sans-serif;font-weight:700;fill:var(--om-lbl);text-anchor:middle;pointer-events:none;letter-spacing:.06em;opacity:.75}
+#omap .om-pin{cursor:pointer;outline:none}
+#omap .om-pin path{stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 1px 1.5px rgba(10,20,36,.35))}
+#omap .om-p-prospect{fill:#F27A1A}
+#omap .om-p-client{fill:var(--om-client)}
+#omap .om-dot{fill:#fff;pointer-events:none}
+#omap .om-pin:hover path,#omap .om-pin:focus-visible path{stroke:#13253D;stroke-width:2.4}
+
+#omap .om-zoom{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px}
+#omap .om-zoom button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#omap .om-legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;border-top:1px solid var(--line);padding:10px 14px;font-size:12px;color:var(--fg)}
+#omap .om-legend span{display:inline-flex;align-items:center;gap:6px}
+#omap .om-legend path{stroke:#fff;stroke-width:1.6}
+#omap .om-dim{color:var(--muted)}
+#omap .om-tip{position:absolute;pointer-events:none;background:#13253D;color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:5}
+#omap .om-note{margin:0;font-size:12px;color:var(--muted)}
+@media (max-width:700px){#omap .om-count{margin-left:0;width:100%}}
+/* OFFICE MAP CSS END */
+
 /* Daily report: contacts logged this day (auto-added at 5 PM) */
 .rpt-auto{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
 .rpt-auto-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px}
@@ -1272,24 +1321,29 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
 
 /* Monday follow-ups on the Overview */
 .fu-ov{gap:14px}
+.fu-ov .fu-tog{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:32px}
+.fu-ov .fu-tog::before{content:"\25B8\00A0";color:var(--muted);font-size:.8em}
+.fu-ov .fu-tog[aria-expanded="true"]::before{content:"\25BE\00A0"}
+.fu-ov .fu-tog:hover{color:var(--accent)}
+.fu-ov .fu-tog:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.fu-ov .fu-ov-act{flex-wrap:wrap}
 .fu-ov .fu-ov-act{display:flex;align-items:center;gap:12px}
-.fu-ov h3{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 0;display:flex;gap:8px;align-items:center}
-.fu-ov h3 .n{color:var(--fg)}
-.fu-ov h3.due{color:var(--accent)}
-.fu-ov ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.fu-ov li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:var(--card);min-width:0}
-.fu-ov li.due{border-color:var(--accent)}
-.fu-ov .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
-.fu-ov .who a.name{font-weight:700;font-size:15px;color:var(--fg);text-decoration:none}
-.fu-ov .who a.name:hover{color:var(--accent);text-decoration:underline}
-.fu-ov .who .fu-co{color:var(--muted);font-size:13px}
-.fu-ov .who .star{color:var(--accent)}
-.fu-ov .t{font-size:13px;color:var(--muted)}
-.fu-ov .meta{font-size:12.5px;color:var(--muted)}
-.fu-ov .meta b{color:var(--accent);font-weight:600}
-.fu-ov .note2{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
-.fu-ov .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:13px;font-weight:600}
-.fu-ov .links a{color:var(--accent)}
+.fu-ov .fu-table td{padding:10px 12px;vertical-align:middle}
+.fu-ov .fu-table a.fu-name{font-weight:700;color:var(--accent);text-decoration:none}
+.fu-ov .fu-table a.fu-name:hover{text-decoration:underline}
+.fu-ov .fu-table a.fu-name:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.fu-ov .fu-table .fu-c,.fu-ov .fu-table .fu-r{color:var(--muted)}
+.fu-ov .fu-table .star{color:var(--warn);margin-right:5px}
+.fu-ov .fu-table tbody tr:last-child td{border-bottom:0}
+@media (max-width:640px){
+  .fu-ov .fu-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fu-ov .fu-table tr{display:block;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+  .fu-ov .fu-table tbody tr:last-child{border-bottom:0}
+  .fu-ov .fu-table td{display:block;padding:0;border:0}
+  .fu-ov .fu-table a.fu-name{display:inline-block;padding:6px 0;font-size:16px}
+  .fu-ov .fu-table td.fu-c,.fu-ov .fu-table td.fu-r{display:inline;font-size:14px}
+  .fu-ov .fu-table td.fu-c+td.fu-r::before{content:" · "}
+}
 /* the follow-up list moved off the BusDev Map toolbar */
 #pwFUBtn,#pwFU{display:none!important}
 /* BusDev Map drill-order slider */
@@ -1303,7 +1357,6 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
 #view-leadgen .order-sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #view-leadgen .order-hint{font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){#view-leadgen .order-sw .knob{transition:none}}
-
 </style>
 </head>
 <body>
@@ -1325,10 +1378,15 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
   </div>
   <div class="nav" id="nav">
     <a href="#overview" data-view="overview"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Overview</a>
+    <a href="#gameplan" data-view="gameplan"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Game Plan</a>
     <a href="#pipeline" data-view="pipeline"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M6 10h12M8 15h8M10 20h4"/></svg>Pipeline</a>
+    <a href="#projects" data-view="projects"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Projects</a>
+    <a href="#calendar" data-view="calendar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3"/></svg>Calendar</a>
+    <a href="#intel" data-view="intel"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Daily Intel</a>
     <a href="#reports" data-view="reports"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/><path d="M9 13h7M9 17h7"/></svg>Daily Reports</a>
     <a href="#foundations" data-view="foundations"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>Annual Operation Plan</a>
-    <a href="#leadgen" data-view="leadgen"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>BusDev Map</a>
+    <a href="#network" data-view="network"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg>Client Networks</a>
+    <a href="#officemap" data-view="officemap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Office Map</a>
     <a href="#leads" data-view="leads"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg>Labor Radar</a>
     <a href="#week" data-view="week" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Work Week Summary</a>
     <a href="#roi" data-view="roi"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Salary ROI</a>
@@ -1360,12 +1418,12 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
     <a class="card tight tool" href="#pipeline" style="padding:20px 22px;gap:10px"><span class="label">Pipeline value</span><span class="big" id="ovTotal">—</span><span class="sub13" id="ovSub">—</span><span class="sub13" style="color:var(--accent);font-weight:600">See breakdown</span></a>
     <a class="card tight" href="#leads"><span class="label">Leads to call</span><span class="big" id="ovLeadsBig">—</span><span class="sub13" id="ovLeadsSub">From the Labor Demand Radar</span></a>
     <a class="card tight tool" href="#week" style="padding:20px 22px;gap:10px"><span class="label">Meetings this week</span><span class="big" id="ovMeet">—</span><span class="sub13" id="ovMeetSub">—</span></a>
-    <div class="card tight dark"><span class="label">Salary ROI (to date)</span><span class="big" style="color:var(--accent-bright)">3.1×</span><span class="sub13" style="color:var(--navy-dim)">Gross margin placed ÷ cost of seat</span></div>
+    <a class="card tight dark" href="#roi" style="text-decoration:none"><span class="label">Salary ROI (to date)</span><span class="big" id="ovRoi" style="color:var(--accent-bright)">—</span><span class="sub13" id="ovRoiSub" style="color:var(--navy-dim)">—</span></a>
   </div>
 
   <section class="card fu-ov" id="ovFU" aria-labelledby="h-ovfu">
-    <div class="card-head"><h2 id="h-ovfu">Monday follow-ups</h2><div class="fu-ov-act"><span class="note" id="ovFUFor">—</span><button class="btn" type="button" id="ovFUCopy">Copy list</button></div></div>
-    <div id="ovFUBody"><p class="sub13">Loading…</p></div>
+    <div class="card-head"><h2 id="h-ovfu"><button type="button" class="fu-tog" id="ovFUToggle" aria-expanded="false" aria-controls="ovFUBody">Monday follow-ups</button></h2><div class="fu-ov-act"><span class="note" id="ovFUFor">—</span><button class="btn" type="button" id="ovFUCopy">Copy list</button></div></div>
+    <div id="ovFUBody" hidden><p class="sub13">Loading…</p></div>
   </section>
 
   <div class="grid g2">
@@ -1408,10 +1466,10 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
   <div style="display:flex;flex-direction:column;gap:14px">
     <h2 style="font-size:18px;font-weight:700">Prospecting tools</h2>
     <div class="grid g4">
-      <a class="card tool" href="#contacts"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4a3.5 3.5 0 0 1 0 7M18 13.5a6.5 6.5 0 0 1 3.5 6.5"/></svg><span class="t">Company contact database</span><span class="d">Everyone at the IB Group clients starred on the BusDev Map, plus contacts you add.</span><span class="m" id="ovConMeta">—</span></a>
+      <a class="card tool" href="#contacts"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4a3.5 3.5 0 0 1 0 7M18 13.5a6.5 6.5 0 0 1 3.5 6.5"/></svg><span class="t">Company contact database</span><span class="d">Everyone at the IB Group clients in Client Networks, plus contacts you add.</span><span class="m" id="ovConMeta">—</span></a>
       <a class="card tool" href="#leads"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span class="t">Labor Radar</span><span class="d">Projects scored daily on how soon they will need drywall, framing, ACT and insulation labor.</span><span class="m" id="ovLeadsMeta">—</span></a>
       <a class="card tool" href="#flow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8 8l3 7M16 8l-3 7"/></svg><span class="t">Who's Working Where</span><span class="d">Heat map of which kinds of companies are working on which kinds of projects, state by state.</span><span class="m" id="ovFlowMeta">—</span></a>
-      <a class="card tool" href="#research"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="t">Company researcher</span><span class="d">Everything we have on each company from the BusDev Map and the Labor Radar, in one place.</span><span class="m" id="ovResMeta">—</span></a>
+      <a class="card tool" href="#research"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="t">Company researcher</span><span class="d">Everything we have on each company from Client Networks and the Labor Radar, in one place.</span><span class="m" id="ovResMeta">—</span></a>
     </div>
   </div>
 </section>
@@ -1455,7 +1513,7 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
     <div class="card tight"><span class="label">Total pipeline</span><span class="big" id="kTotal">—</span><span class="sub13" id="kTotalSub">Open opportunities</span></div>
     <div class="card tight"><span class="label">Weighted pipeline</span><span class="big" id="kWeighted">—</span><span class="sub13">Stage probability applied</span></div>
     <div class="card tight"><span class="label" id="kWonLabel">Won this quarter</span><span class="big" id="kWon">—</span><span class="sub13" id="kWonSub">—</span></div>
-    <div class="card tight dark"><span class="label">Avg. opportunity</span><span class="big" style="color:var(--accent-bright)" id="kAvg">—</span><span class="sub13" style="color:var(--navy-dim)" id="kAvgSub">Across all opportunities brought in</span></div>
+    <div class="card tight dark"><span class="label">Avg. opportunity</span><span class="big" style="color:var(--accent-bright)" id="kAvg">—</span><span class="sub13" style="color:var(--navy-dim)" id="kAvgSub">Across priced proposals</span></div>
   </div>
 
   <div class="card">
@@ -1474,19 +1532,42 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
     </div>
   </div>
 
-  <div class="card" style="padding:0">
-    <div class="card-head" style="padding:20px 24px 0"><h2>Opportunities</h2><span class="note">New first, then by weighted value</span></div>
+  <details class="card opp-card" id="oppCard" style="padding:0">
+    <summary class="card-head opp-sum" style="padding:20px 24px"><h2>Opportunities</h2><span class="note" id="oppSumNote">New first, then by weighted value</span></summary>
     <div class="statebar" id="oppStates" role="group" aria-label="Show opportunities in one state"></div>
     <div class="scroll"><table class="table">
       <thead><tr><th>Project</th><th>GC</th><th>Metro</th><th>Trade</th><th>Stage</th><th style="text-align:right">Workers</th><th style="text-align:right">Weeks</th><th style="text-align:right">Value</th><th style="text-align:right">Weighted</th><th>Next step</th><th>Action</th></tr></thead>
       <tbody id="oppRows"></tbody>
     </table></div>
     <div class="sub13" style="padding:14px 24px" id="oppFoot"></div>
-  </div>
+  </details>
   </div>
 </section>
 
+<!-- GAME PLAN: plays, today's moves, trips -->
+<section class="view" id="view-gameplan" aria-labelledby="h-gameplan">
+  <header class="head"><div class="head-left"><span class="eyebrow">Game Plan</span><h1 id="h-gameplan">Game Plan</h1><span class="sub">How we win jobs: the plays we're running, today's emails, calls and visits, where to go in person, and how far each relationship has moved.</span></div></header>
+  <div id="gameplan"></div>
+</section>
+
 <!-- DAILY REPORTS -->
+<section class="view" id="view-projects" aria-labelledby="h-projects">
+  <header class="head"><div class="head-left"><span class="eyebrow">Projects</span><h1 id="h-projects">Projects We're Chasing</h1><span class="sub">Every job you're going after: where it is, when interiors start, who's on it, and where we stand with each of them. Companies and people link to their Client Networks profiles.</span></div></header>
+  <div id="projects"></div>
+</section>
+
+<!-- CALENDAR: meetings with their call sheets, project dates and follow-ups -->
+<section class="view" id="view-calendar" aria-labelledby="h-calendar">
+  <header class="head"><div class="head-left"><span class="eyebrow">Calendar</span><h1 id="h-calendar">Calendar</h1><span class="sub">Calls, in-person meetings, project dates and follow-ups in one place. Open a meeting to get its call sheet: background, what to do first, the questions to ask and room for the answers.</span></div></header>
+  <div id="calendar"></div>
+</section>
+
+<!-- DAILY INTEL: the morning BD market report, read-only; "Track this" starts a Project -->
+<section class="view" id="view-intel" aria-labelledby="h-intel">
+  <header class="head"><div class="head-left"><span class="eyebrow">Daily Intel</span><h1 id="h-intel">Daily Market Intel</h1><span class="sub">The 9 AM report on projects, events, laws and market news across the territory. Read-only: press Track this on anything worth chasing and it starts a Project you can research with Apollo.</span></div></header>
+  <div id="intel"></div>
+</section>
+
 <section class="view" id="view-reports" aria-labelledby="h-reports">
   <header class="head">
     <div class="head-left"><span class="eyebrow" id="rptEyebrow">Daily reports</span><h1 id="h-reports">Daily reports</h1><span class="sub">Pick a day on the calendar or in the week strip. What you log for that day rolls up into the work week summary.</span></div>
@@ -1840,19 +1921,30 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
 
 <!-- ROI -->
 <section class="view" id="view-roi" aria-labelledby="h-roi">
-  <header class="head"><div class="head-left"><span class="eyebrow">Return on the seat</span><h1 id="h-roi">Salary ROI</h1><span class="sub">Gross margin from placements I originated, divided by the fully loaded cost of my position.</span></div><div class="head-right"><span class="pill"><span class="dot"></span>Sample data</span></div></header>
+  <header class="head"><div class="head-left"><span class="eyebrow">Return on the seat</span><h1 id="h-roi">Salary ROI</h1><span class="sub">The total value of my pipeline, divided by what the seat has cost so far: the wages I've earned since my start date, plus the expenses I've submitted.</span></div></header>
   <div class="grid g3">
-    <div class="card tight dark"><span class="label">ROI to date</span><span class="big" style="color:var(--accent-bright)">3.1×</span><span class="sub13" style="color:var(--navy-dim)">Target by month 12: 5.0×</span></div>
-    <div class="card tight"><span class="label">Gross margin originated</span><span class="big">[$ GM]</span><span class="sub13">From crews placed on jobs I opened</span></div>
-    <div class="card tight"><span class="label">Fully loaded seat cost</span><span class="big">[$ cost]</span><span class="sub13">Salary + benefits + expenses, to date</span></div>
+    <div class="card tight dark"><span class="label">Salary ROI (to date)</span><span class="big" id="roiBig" style="color:var(--accent-bright)">—</span><span class="sub13" id="roiBigSub" style="color:var(--navy-dim)">—</span></div>
+    <div class="card tight"><span class="label">Pipeline value</span><span class="big" id="roiPipe">—</span><span class="sub13" id="roiPipeSub">—</span></div>
+    <div class="card tight"><span class="label">Cost of the seat to date</span><span class="big" id="roiCost">—</span><span class="sub13" id="roiCostSub">—</span></div>
+  </div>
+  <div class="card"><div class="card-head"><h2>What the seat costs</h2><span class="note" id="roiPaySaved" hidden>Saved</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end">
+      <label style="display:flex;flex-direction:column;gap:6px"><span class="label">Annual salary ($)</span><input id="roiPay" type="text" inputmode="decimal" autocomplete="off" placeholder="120000" style="min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font-family:var(--mono);width:180px;max-width:100%"></label>
+      <label style="display:flex;flex-direction:column;gap:6px"><span class="label">Other expenses submitted ($)</span><input id="roiOther" type="text" inputmode="decimal" autocomplete="off" placeholder="0" style="min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font-family:var(--mono);width:180px;max-width:100%"></label>
+    </div>
+    <p class="sub13" style="margin:0;max-width:68ch">Expenses logged on the Expense Report tab are added automatically. Use the second box only for expenses submitted outside the portal.</p>
   </div>
   <div class="card"><div class="card-head"><h2>How it's calculated</h2></div>
     <div class="rows">
-      <div class="kv"><span>Workers placed × billable hours × margin per hour</span><span class="v">= Gross margin</span></div>
-      <div class="kv"><span>Salary + benefits + T&amp;E, prorated to date</span><span class="v">= Seat cost</span></div>
-      <div class="kv"><span>Gross margin ÷ Seat cost</span><span class="v" style="color:var(--accent);font-weight:600">= ROI</span></div>
+      <div class="kv"><span>Wages earned since my start date</span><span class="v" id="roiRowPay">—</span></div>
+      <div class="kv"><span>+ Expenses logged on the Expense Report</span><span class="v" id="roiRowExp">—</span></div>
+      <div class="kv"><span>+ Other expenses submitted</span><span class="v" id="roiRowOther">—</span></div>
+      <div class="kv"><span>= Cost of the seat to date</span><span class="v" id="roiRowCost">—</span></div>
+      <div class="kv"><span>Pipeline value ÷ Cost of the seat</span><span class="v" id="roiRowRoi" style="color:var(--accent);font-weight:600">—</span></div>
+      <div class="kv"><span>Weighted pipeline ÷ Cost of the seat</span><span class="v" id="roiRowW">—</span></div>
     </div>
-    <p class="sub13" style="margin:0;max-width:68ch">Pipeline value is shown separately and never counted here. Only invoiced work counts toward ROI.</p>
+    <p class="sub13" id="roiStart" style="margin:0;max-width:68ch"></p>
+    <p class="sub13" style="margin:0;max-width:68ch">Pipeline value is open opportunities (not Won or Lost), from the Pipeline tab. It is work in play, not invoiced revenue.</p>
   </div>
 </section>
 
@@ -1928,7 +2020,10 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
 </section>
 
 <!-- LEAD GEN HUB -->
-<section class="view" id="view-leadgen" aria-labelledby="h-leadgen">
+<!-- The BusDev Map tab is retired (Nov 9 2026): its companies, people, outreach log, LinkedIn links, personal notes and
+     added people now live in Client Networks. bdmap.js still runs here, hidden, because it loads that research data;
+     #leadgen links go to #network. -->
+<section class="view" id="view-leadgen" aria-labelledby="h-leadgen" hidden>
   <header class="head"><div class="head-left"><span class="eyebrow">BusDev Map</span><h1 id="h-leadgen">Business Development Map</h1><span class="sub">IB Group clients and targets. Click a circle to drill in; click any circle in the path bar to go back.</span></div></header>
 <!-- BDMAP HTML START -->
 <div class="pw-map">
@@ -1992,11 +2087,23 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
 <!-- BDMAP HTML END -->
 </section>
 
+<!-- CLIENT NETWORKS: relationship maps, contact profiles and contact logs (Acousti first) -->
+<section class="view" id="view-network" aria-labelledby="h-network">
+  <header class="head"><div class="head-left"><span class="eyebrow">Client Networks</span><h1 id="h-network">Acousti Relationship Network</h1><span class="sub">Everyone at Acousti in your territory, how they connect, and how warm each relationship is. Click a person to open their contact profile.</span></div></header>
+  <div id="cnet"></div>
+</section>
+
+<!-- OFFICE MAP -->
+<section class="view" id="view-officemap" aria-labelledby="h-officemap">
+  <header class="head"><div class="head-left"><span class="eyebrow">Office Map</span><h1 id="h-officemap">Southeast Office Map</h1><span class="sub">Every office we've researched, pinned where it is. Hover a pin to see the company; click it to open the company's Client Networks profile.</span></div></header>
+  <div id="omap"></div>
+</section>
+
 <!-- CONTACTS -->
 <section class="view" id="view-contacts" aria-labelledby="h-contacts">
   <div><a class="btn" href="#overview" style="display:inline-flex;align-items:center">‹ Overview</a></div>
   <header class="head">
-    <div class="head-left"><span class="eyebrow" id="conEyebrow">0 contacts</span><h1 id="h-contacts">Company contact database</h1><span class="sub">Everyone at the IB Group clients starred on the BusDev Map, plus contacts you add or import here.</span></div>
+    <div class="head-left"><span class="eyebrow" id="conEyebrow">0 contacts</span><h1 id="h-contacts">Company contact database</h1><span class="sub">Everyone at the IB Group clients in Client Networks, plus contacts you add or import here.</span></div>
     <div class="head-right"><input type="search" id="searchContacts" placeholder="Search people or companies" aria-label="Search contacts"><button class="btn" type="button" id="conImportBtn" aria-expanded="false" aria-controls="conImportCard">Import file</button><button class="btn primary" type="button" id="addConBtn" aria-expanded="false" aria-controls="addConCard">Add contact</button></div>
   </header>
 
@@ -2106,10 +2213,10 @@ input[type=search]{min-height:44px;padding:0 14px;border-radius:6px;border:1px s
 <section class="view" id="view-research" aria-labelledby="h-research">
   <div id="rsTop"><a class="btn" href="#overview" style="display:inline-flex;align-items:center">‹ Overview</a></div>
   <div id="rsList">
-    <header class="head"><div class="head-left"><span class="eyebrow" id="rsEyebrow">Loading companies…</span><h1 id="h-research">Company researcher</h1><span class="sub">Every company we've researched on the BusDev Map and the Labor Radar. Search one to see everything we know: people, offices, projects, signals, events and the way in.</span></div></header>
+    <header class="head"><div class="head-left"><span class="eyebrow" id="rsEyebrow">Loading companies…</span><h1 id="h-research">Company researcher</h1><span class="sub">Every company we've researched in Client Networks and the Labor Radar. Search one to see everything we know: people, offices, projects, signals, events and the way in.</span></div></header>
     <div class="card rs-controls">
       <label class="sr" for="rsQ">Search companies</label><input type="search" id="rsQ" placeholder="Search a company, person, city or project">
-      <select id="rsSrc" aria-label="Source"><option value="">All sources</option><option value="map">BusDev Map</option><option value="radar">Labor Radar</option><option value="dc">Data center research</option></select>
+      <select id="rsSrc" aria-label="Source"><option value="">All sources</option><option value="map">Client Networks</option><option value="radar">Labor Radar</option><option value="dc">Data center research</option></select>
       <select id="rsType" aria-label="Type of company"><option value="">All types</option></select>
       <label class="rs-check"><input type="checkbox" id="rsClients"> IB Group clients only</label>
     </div>
@@ -2378,7 +2485,7 @@ try{ var saved=JSON.parse(localStorage.getItem('bdp-opps')||'[]'); if(Array.isAr
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   function money(n){ if(n>=1e6)return '$'+(n/1e6).toFixed(n>=1e7?0:1)+'M'; if(n>=1e3)return '$'+Math.round(n/1e3)+'K'; return '$'+Math.round(n); }
   function quarterOf(d){ return {y:d.getFullYear(), q:Math.floor(d.getMonth()/3)+1}; }
-  function today(){ return new Date().toISOString().slice(0,10); }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function save(){ OPPS.forEach(function(o){ if(o._st) delete o._st; }); try{localStorage.setItem('bdp-opps',JSON.stringify(OPPS))}catch(e){} }
   function wgt(o){ return o.value*(STAGE_PROB[o.stage]||0); }
   function set(id,t){var e=$(id);if(e)e.textContent=t}
@@ -2411,31 +2518,35 @@ try{ var saved=JSON.parse(localStorage.getItem('bdp-opps')||'[]'); if(Array.isAr
     var cq=quarterOf(new Date());
     var open=OPPS.filter(function(o){return o.stage!=='Won'&&o.stage!=='Lost'});
     var qualified=open.filter(function(o){return o.stage!=='New'});
+    var priced=qualified.filter(function(o){return +o.value>0});
     var total=open.reduce(function(s,o){return s+o.value},0);
     var weighted=open.reduce(function(s,o){return s+wgt(o)},0);
     var wonQ=OPPS.filter(function(o){ if(o.stage!=='Won'||!o.closed)return false; var q=quarterOf(new Date(o.closed+'T12:00:00')); return q.y===cq.y&&q.q===cq.q; });
     var won=wonQ.reduce(function(s,o){return s+o.value},0);
-    var avg=OPPS.length?OPPS.reduce(function(s,o){return s+o.value},0)/OPPS.length:0;
+    // average proposal: only opportunities with a proposal price (company rows with no price would drag it to $0)
+    var pricedAll=OPPS.filter(function(o){return +o.value>0});
+    var avg=pricedAll.length?pricedAll.reduce(function(s,o){return s+(+o.value)},0)/pricedAll.length:0;
 
     set('pipeEyebrow',OPPS.length+' opportunit'+(OPPS.length===1?'y':'ies')+' · '+qualified.length+' qualified');
     set('kTotal',OPPS.length?money(total):'—'); set('kTotalSub',open.length+' open opportunit'+(open.length===1?'y':'ies'));
     set('kWeighted',OPPS.length?money(weighted):'—');
     set('kWonLabel','Won · Q'+cq.q+' '+cq.y); set('kWon',wonQ.length?money(won):'—'); set('kWonSub',wonQ.length+' closed won this quarter');
-    set('kAvg',OPPS.length?money(avg):'—'); set('kAvgSub','Across '+OPPS.length+' opportunit'+(OPPS.length===1?'y':'ies')+' brought in');
+    set('kAvg',pricedAll.length?money(avg):'—'); set('kAvgSub','Across '+pricedAll.length+' priced proposal'+(pricedAll.length===1?'':'s'));
+    set('oppSumNote',OPPS.length+' opportunit'+(OPPS.length===1?'y':'ies')+' · '+(($('oppCard')||{}).open?'click to hide':'click to show'));
     set('ovTotal',OPPS.length?money(total):'—'); set('ovSub',OPPS.length?('Weighted '+money(weighted)+' · '+open.length+' open'):'No opportunities entered yet');
 
     // By stage (qualified only)
     var bs=$('byStage'); if(bs){
-      if(!qualified.length){ bs.innerHTML='<div class="empty">Qualify an opportunity below and it appears here.</div>'; }
+      if(!priced.length){ bs.innerHTML='<div class="empty">Opportunities with a proposal price appear here.</div>'; }
       else{
-        var maxT=0, stageRows=STAGES.slice(1).map(function(s){ var l=qualified.filter(function(o){return o.stage===s}); var t=l.reduce(function(a,o){return a+o.value},0); maxT=Math.max(maxT,t); return {s:s,t:t,n:l.length}; });
+        var maxT=0, stageRows=STAGES.slice(1).map(function(s){ var l=priced.filter(function(o){return o.stage===s}); var t=l.reduce(function(a,o){return a+o.value},0); maxT=Math.max(maxT,t); return {s:s,t:t,n:l.length}; });
         bs.innerHTML='<div class="funnel">'+stageRows.map(function(r){
           return '<div class="frow"><span class="fname">'+esc(r.s)+'</span><div class="ftrack"><div class="fbar" style="width:'+(maxT?Math.round(r.t/maxT*100):0)+'%;background:'+STAGE_COLOR[r.s]+'"></div></div><span class="fval mono">'+(r.n?money(r.t):'—')+'</span><span class="fmeta mono">'+r.n+' · '+Math.round(STAGE_PROB[r.s]*100)+'%</span></div>';
         }).join('')+'</div>';
       }
     }
-    renderGroup('byMetro',qualified,'metro','Qualified opportunities by metro.');
-    renderGroup('byTrade',qualified,'trade','Qualified opportunities by trade.');
+    renderGroup('byMetro',priced,'metro','Opportunities with a proposal price, by metro.');
+    renderGroup('byTrade',priced,'trade','Opportunities with a proposal price, by trade.');
 
     // Table
     var order=['New','Verbal yes','Proposal sent','Meeting set','Qualified','Won','Lost'];
@@ -2463,13 +2574,16 @@ try{ var saved=JSON.parse(localStorage.getItem('bdp-opps')||'[]'); if(Array.isAr
         if(idx>0) acts+='<button class="sbtn win" data-act="won" data-i="'+o._i+'">Won</button><button class="sbtn quiet" data-act="lost" data-i="'+o._i+'">Lost</button>';
         if(o.stage==='Won'||o.stage==='Lost') acts='<span class="sub13">Closed '+esc(o.closed||'')+'</span> <button class="sbtn quiet" data-act="reopen" data-i="'+o._i+'">Reopen</button>';
         acts+='<button class="sbtn" data-act="edit" data-i="'+o._i+'">Edit</button><button class="sbtn quiet" data-act="remove" data-i="'+o._i+'" aria-label="Remove '+esc(o.project)+'">✕</button>';
-        return '<tr><td>'+esc(o.project)+(o.status||o.contact?'<br><span class="sub13">'+esc([o.contact,o.status].filter(Boolean).join(' · '))+'</span>':'')+(o.co?'<br><span class="sub13">'+esc([o.timeline,o.source].filter(Boolean).join(' · '))+'</span>':'')+'</td><td>'+esc(o.gc||'—')+'</td><td>'+esc(o.metro)+'</td><td>'+esc(o.trade)+'</td><td><span class="'+cls+'">'+esc(o.stage)+'</span></td>'+
+        return '<tr><td>'+esc(o.project)+(o.status||o.contact?'<br><span class="sub13">'+esc([o.contact,o.status].filter(Boolean).join(' · '))+'</span>':'')+(o.co||o.projectId?'<br><span class="sub13">'+esc([o.timeline,o.source].filter(Boolean).join(' · '))+'</span>':'')+(o.projectId?'<br><a class="sub13" href="#projects" data-open-project="'+esc(o.projectId)+'">Open project ↗</a>':'')+(o.files&&o.files.length?'<br>'+o.files.map(function(f){ return '<a class="sub13" href="/_blob/'+esc(f.id)+'" target="_blank" rel="noopener" style="color:var(--accent)">📎 '+esc(f.name)+'</a>'; }).join(' '):'')+'</td><td>'+esc(o.gc||'—')+'</td><td>'+esc(o.metro)+'</td><td>'+esc(o.trade)+'</td><td><span class="'+cls+'">'+esc(o.stage)+'</span></td>'+
           '<td class="mono" style="text-align:right">'+esc(o.heads)+'</td><td class="mono" style="text-align:right">'+esc(o.weeks)+'</td>'+
           '<td class="mono" style="text-align:right">'+money(o.value)+'</td><td class="mono" style="text-align:right">'+(o.stage==='Lost'?'—':money(wgt(o)))+'</td><td>'+esc(o.next)+'</td><td><div class="acts">'+acts+'</div></td></tr>';
       }).join('');
     }
     set('oppFoot',OPPS.length?(OPPS.length+' opportunities · '+OPPS.filter(function(o){return o.stage==='New'}).length+' new · '+qualified.length+' qualified · '+OPPS.filter(function(o){return o.stage==='Won'}).length+' won · '+OPPS.filter(function(o){return o.stage==='Lost'}).length+' lost · saved in this browser'):'Saved in this browser until the shared database is connected.');
   }
+
+  // Opportunities list folds away; remember open/closed in this browser
+  var oppCard=$('oppCard'); if(oppCard){ try{ if(localStorage.getItem('bdp-opp-open')==='1') oppCard.open=true; }catch(e){} oppCard.addEventListener('toggle',function(){ try{ localStorage.setItem('bdp-opp-open',oppCard.open?'1':'0'); }catch(e){} set('oppSumNote',OPPS.length+' opportunit'+(OPPS.length===1?'y':'ies')+' · '+(oppCard.open?'click to hide':'click to show')); }); }
 
   // Row actions
   var stBar=$('oppStates'); if(stBar) stBar.addEventListener('click',function(e){ var b=e.target.closest('[data-st]'); if(!b)return; oppState=b.dataset.st; try{localStorage.setItem('bdp-opp-state',oppState)}catch(x){} render(); });
@@ -2500,13 +2614,15 @@ try{ var saved=JSON.parse(localStorage.getItem('bdp-opps')||'[]'); if(Array.isAr
   });
 
   render(); window.renderPipeline=render;
+  if(window.BDP_SYNC&&window.BDP_SYNC.onRemote) window.BDP_SYNC.onRemote('bdp-opps',function(v){ try{ var a=JSON.parse(v); if(Array.isArray(a)){ OPPS.length=0; Array.prototype.push.apply(OPPS,a); render(); } }catch(e){} });
 })();
 
 (function(){
-  var views=['overview','pipeline','reports','leadgen','foundations','week','roi','expenses','contacts','leads','flow','research'];
+  var views=['overview','gameplan','pipeline','projects','calendar','intel','reports','leadgen','network','officemap','foundations','week','roi','expenses','contacts','leads','flow','research'];
   var side=document.getElementById('side'), menuBtn=document.getElementById('menuBtn');
   function show(){
     var h=(location.hash||'#overview').slice(1);
+    if(h==='leadgen'){ location.replace('#network'); return; }  // the BusDev Map tab moved into Client Networks
     if(views.indexOf(h)<0){ var t=document.getElementById(h), v=t&&t.closest&&t.closest('.view'); if(v){ h=v.id.replace('view-',''); } else h='overview'; }
     var anchor=(location.hash||'').slice(1)!==h?document.getElementById((location.hash||'').slice(1)):null;
     views.forEach(function(v){document.getElementById('view-'+v).classList.toggle('active',v===h)});

@@ -111,6 +111,7 @@
     var kv=el('dl','lr-kv');
     [[tx('GC','GC'),l.gc||tx('Not identified','Sin identificar')],[tx('Drywall sub','Sub de drywall'),l.sub||tx('Not identified yet','Aún sin identificar')],[tx('Who to call','A quién llamar'),l.who||'—'],[tx('Contact','Contacto'),l.web||'—']].concat(l.client?[[tx('Client status','Estado de cliente'),l.client]]:[]).concat(l.pitch?[[tx('Pitch','Propuesta'),l.pitch]]:[]).forEach(function(r){ kv.appendChild(el('dt',null,r[0])); kv.appendChild(el('dd',null,r[1])); });
     b.appendChild(kv);
+    b.appendChild(pjBox(l));
 
     var det=el('details','lr-more'); det.appendChild(el('summary',null,tx('Why it scored '+s+', pitch and sources','Por qué obtuvo '+s+', propuesta y fuentes')));
     var inner=el('div','lr-inner');
@@ -142,6 +143,32 @@
     det.appendChild(inner); b.appendChild(det);
     a.appendChild(b);
     return a;
+  }
+
+  /* ---------- Track a lead on the Projects tab ---------- */
+  function pjBox(l){
+    var box=el('div','lr-pj'), tries=0;
+    function btn(label,cls,fn){ var b=el('button','btn'+(cls?' '+cls:''),label); b.type='button'; b.addEventListener('click',fn); box.appendChild(b); return b; }
+    function draw(note){
+      box.textContent=''; var P=window.BDP_PROJECTS;
+      if(!P||!P.findLead){ if(tries++<10) setTimeout(function(){ draw(); },600); return; }
+      var f=P.findLead(l);
+      if(f&&f.linked){ btn(tx('Open in Projects','Abrir en Proyectos'),'primary',function(){ P.open(f.id); }); box.appendChild(el('span','lr-pj-note',note||tx('On your Projects tab','En su pestaña de Proyectos'))); return; }
+      btn(tx('Track in Projects','Seguir en Proyectos'),'primary',function(){
+        var g=P.findLead(l);
+        if(g&&!g.linked) return ask(g);
+        if(g&&g.linked) return draw();
+        var id=P.fromLead(l); draw(id?tx('Added to Projects as Spotted','Agregado a Proyectos como Detectado'):tx('Could not save. Try again.','No se pudo guardar. Intente de nuevo.'));
+      });
+    }
+    function ask(g){
+      box.textContent='';
+      box.appendChild(el('div','lr-pj-q',tx('This may already be on Projects as “'+g.name+'”. Is it the same job?','Puede que ya esté en Proyectos como “'+g.name+'”. ¿Es el mismo proyecto?')));
+      btn(tx('Yes, link them','Sí, vincularlos'),'primary',function(){ window.BDP_PROJECTS.linkLead(g.id,l); draw(tx('Linked to “'+g.name+'”','Vinculado a “'+g.name+'”')); });
+      btn(tx('No, add as a new project','No, agregar como nuevo'),'',function(){ var id=window.BDP_PROJECTS.fromLead(l); draw(id?tx('Added to Projects as Spotted','Agregado a Proyectos como Detectado'):tx('Could not save. Try again.','No se pudo guardar. Intente de nuevo.')); });
+      btn(tx('Cancel','Cancelar'),'',function(){ draw(); });
+    }
+    draw(); return box;
   }
 
   /* ---------- Companies (GCs, subs and developers behind the leads) ---------- */
