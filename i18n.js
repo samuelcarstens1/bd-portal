@@ -361,11 +361,11 @@
         if(!v||!looksEn(v)){ if(box) box.remove(); return; }
         if(!box){ box=document.createElement('div'); box.className='mt-under'; box.setAttribute('translate','no'); f.insertAdjacentElement('afterend',box); }
         if(box.dataset.src===v) return; box.dataset.src=v; var k=key(v);
-        if(cache[k]!=null){ box.textContent=cache[k]; box.classList.remove('mt-wait'); } else { box.textContent='Traduciendo…'; box.classList.add('mt-wait'); add(v,{box:box,src:v}); } }); }
+        if(cache[k]!=null){ box.textContent=cache[k]; box.classList.remove('mt-wait'); } else if(fixed){ box.remove(); } else { box.textContent='Traduciendo…'; box.classList.add('mt-wait'); add(v,{box:box,src:v}); } }); }
     function schedule(){ clearTimeout(timer); timer=setTimeout(flush,700); }
     function live(seg){ var l=want.get(seg)||[]; return l.some(function(tg){ return vis(tg.n?tg.n.parentElement:(tg.el||tg.box)); }); }
     async function getSample(){ if(!sampleP){ sampleP=(window.claude&&claude.use)?claude.use('sample').catch(function(){return null;}):Promise.resolve(null); } return sampleP; }
-    async function flush(){ if(busy||off) return; var batch=[], size=0;
+    async function flush(){ if(busy||off||fixed) return; var batch=[], size=0;
       want.forEach(function(l,seg){ if(batch.length>=30||size>7000||pend.has(seg)) return; if(live(seg)){ batch.push(seg); size+=seg.length; } });
       if(!batch.length){ showPill(''); return; }
       var sm=await getSample(); if(!sm){ off=true; showPill(''); return; }
@@ -399,13 +399,19 @@
         snap.docs.forEach(function(d){ var m=d.data()||{}; Object.keys(m).forEach(function(k){ if(typeof m[k]==='string'){ cache[k]=m[k]; outs.add(m[k]); } }); });
         want.forEach(function(l,seg){ var es=cache[key(seg)]; if(es!=null){ l.forEach(function(tg){ put(tg,seg,es); }); want.delete(seg); } });
         try{ var j=JSON.stringify(cache); if(j.length<2500000) localStorage.setItem(LSK,j); }catch(e){} }catch(e){} }
-    function start(){ if(!(window.claude&&typeof claude.use==='function')){ off=true; return; }
-      var st=document.createElement('style'); st.textContent='.mt-under{margin:6px 0 2px;padding:8px 10px;border-left:3px solid #C44A08;background:rgba(196,74,8,.06);font-size:13px;line-height:1.45;white-space:pre-wrap;color:inherit}.mt-under::before{content:"Español (traducción automática)";display:block;font:600 10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:3px}.mt-under.mt-wait{opacity:.6}';
+    // Outside Claude (the GitHub copy) nothing can be translated on the fly: the page reads the ready-made translations
+    // in data/i18n.json (written by the daily sync) and applies the ones it has. Text without one stays in English.
+    var fixed=false;
+    async function loadStatic(){ try{ var r=await fetch('data/i18n.json',{cache:'no-store'}); if(!r.ok) return; var m=await r.json(); m=(m&&m.es)||{};
+        Object.keys(m).forEach(function(k){ if(typeof m[k]==='string'){ cache[k]=m[k]; outs.add(m[k]); } });
+        want.forEach(function(l,seg){ var es=cache[key(seg)]; if(es!=null){ l.forEach(function(tg){ put(tg,seg,es); }); want.delete(seg); } }); }catch(e){} }
+    function start(){ var st=document.createElement('style'); st.textContent='.mt-under{margin:6px 0 2px;padding:8px 10px;border-left:3px solid #C44A08;background:rgba(196,74,8,.06);font-size:13px;line-height:1.45;white-space:pre-wrap;color:inherit}.mt-under::before{content:"Español (traducción automática)";display:block;font:600 10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:3px}.mt-under.mt-wait{opacity:.6}';
       document.head.appendChild(st);
-      loadDb().then(schedule);
+      if(!(window.claude&&typeof claude.use==='function')){ fixed=true; cache={}; loadStatic().then(function(){ fields(); }); }
+      else loadDb().then(schedule);
       ['hashchange','click','toggle','scroll'].forEach(function(ev){ (ev==='toggle'||ev==='scroll'?document:window).addEventListener(ev,function(){ setTimeout(function(){ fields(); schedule(); },300); },true); });
       setInterval(fields,2500); fields(); }
-    return {text:text,attr:attr,start:start};
+    return {text:text,attr:attr,start:start,missing:function(){ return Array.from(want.keys()); },key:key};
   })():null;
   function tr1(s){ if(D.hasOwnProperty(s))return D[s]; for(var i=0;i<P.length;i++){ var m=s.match(P[i][0]); if(m){ var r=P[i][1]; return typeof r==='function'?r(m):s.replace(P[i][0],r); } } return null; }
   // whole string first; else translate each " · " part on its own (keeps names, translates labels and counts)
@@ -427,5 +433,5 @@
     var top=document.createElement('button'); top.type='button'; top.className='langbtn langtop'; top.innerHTML=b.innerHTML; top.setAttribute('aria-label',b.getAttribute('aria-label')); top.addEventListener('click',function(){b.click()});
     document.body.appendChild(top); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-  function init(){ addToggle(); if(lang==='es'){ apply(); if(MT) MT.start(); } }
+  function init(){ addToggle(); if(lang==='es'){ apply(); if(MT){ MT.start(); window.BDP_MT=MT; } } }
 })();
