@@ -1,0 +1,89 @@
+/* Game Plan tab */
+#gameplan{--gp-orange:#F27A1A;max-width:1200px}
+#gameplan .gp-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin:0 0 18px}
+#gameplan .gp-tab{min-height:44px;padding:0 16px;border:none;border-bottom:3px solid transparent;background:none;color:var(--muted);font:600 15px var(--sans);cursor:pointer}
+#gameplan .gp-tab.gp-on{color:var(--fg);border-bottom-color:var(--accent)}
+#gameplan .gp-tab:focus-visible,#gameplan button:focus-visible,#gameplan select:focus-visible,#gameplan input:focus-visible,#gameplan a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#gameplan .gp-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+#gameplan .gp-h2{font:700 17px var(--sans);margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#gameplan .gp-h3{font:700 15px var(--sans);margin:14px 0 4px}
+#gameplan .gp-n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--line-soft);font:600 12.5px var(--mono);color:var(--muted)}
+#gameplan .gp-muted{color:var(--muted)}
+#gameplan .gp-tight{font-size:13px;margin:0 0 8px}
+#gameplan .gp-sub{font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+#gameplan .gp-ask{font-size:13px;margin-top:4px;color:var(--fg)}
+#gameplan .gp-warn{color:var(--warn)}
+#gameplan .gp-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+#gameplan .gp-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+#gameplan .gp-today-head{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+#gameplan .gp-list{list-style:none;margin:0;padding:0}
+#gameplan .gp-item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line-soft)}
+#gameplan .gp-item > div{min-width:0;flex:1}
+#gameplan .gp-item:first-child{border-top:none}
+#gameplan .gp-link{border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-align:left}
+#gameplan .gp-link:hover{text-decoration:underline}
+#gameplan .gp-mini{flex:none;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 13px var(--sans);cursor:pointer}
+#gameplan .gp-mini:hover{border-color:var(--accent)}
+#gameplan .gp-btn{min-height:44px;padding:0 18px;border-radius:8px;border:none;background:var(--navy);color:var(--navy-fg);font:600 14px var(--sans);cursor:pointer}
+#gameplan .gp-mv{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#13253D;color:#fff;font:700 13px var(--mono)}
+#gameplan .gp-mv-visit,#gameplan .gp-mv-lunch{background:var(--gp-orange)}
+#gameplan .gp-rel{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;white-space:nowrap;vertical-align:middle}
+#gameplan .gp-rel::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rc)}
+#gameplan .gp-zone{font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--line-soft);white-space:nowrap}
+#gameplan .gp-z-local{background:var(--good-wash);color:var(--good)}
+#gameplan .gp-z-day{background:var(--accent-wash);color:var(--accent)}
+#gameplan .gp-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 14px}
+#gameplan .gp-plays{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+#gameplan .gp-play{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#gameplan .gp-play-top{display:flex;gap:10px;align-items:flex-start}
+#gameplan .gp-play-name{flex:1;min-width:0}
+#gameplan .gp-pname{font-size:16px;color:var(--fg);font-family:'Roboto Condensed','Barlow Condensed',var(--sans)}
+#gameplan .gp-rank{flex:none;font:600 13px var(--mono);color:var(--muted);padding-top:3px}
+#gameplan .gp-score{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#13253D;color:#fff;border:2px solid var(--gp-orange);font:700 15px var(--mono)}
+#gameplan .gp-score-s{width:30px;height:30px;font-size:12px;border-width:1.5px;vertical-align:middle}
+#gameplan .gp-play-row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:13.5px}
+#gameplan .gp-lbl{font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#gameplan .gp-sel,#gameplan .gp-in{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:14px var(--sans);padding:0 8px;max-width:100%}
+#gameplan .gp-next{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;background:var(--line-soft);font-size:14px}
+#gameplan .gp-actions{display:flex;flex-wrap:wrap;gap:8px}
+#gameplan .gp-plan{margin:0 0 16px;border-left:4px solid var(--gp-orange)}
+#gameplan .gp-route{margin:6px 0 10px;padding-left:22px;line-height:1.7}
+#gameplan .gp-planrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 8px}
+#gameplan .gp-msg{margin:8px 0 0;font-weight:600;color:var(--good)}
+#gameplan .gp-zones{display:grid;gap:16px}
+#gameplan .gp-stops{list-style:none;margin:0;padding:0}
+#gameplan .gp-stop{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line-soft)}
+#gameplan .gp-stop:first-child{border-top:none}
+#gameplan .gp-stop.gp-picked{background:var(--accent-wash);border-radius:8px;padding:10px 8px}
+#gameplan .gp-stop-body{min-width:0;flex:1}
+#gameplan .gp-check{flex:none;display:flex;align-items:flex-start;padding-top:2px}
+#gameplan .gp-check input{width:22px;height:22px;accent-color:var(--accent);cursor:pointer}
+#gameplan .gp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#gameplan .gp-trip{border-top:1px solid var(--line);margin-top:8px}
+#gameplan .gp-funnel,#gameplan .gp-touch{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+#gameplan .gp-frow,#gameplan .gp-trow{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px}
+#gameplan .gp-fbar{height:12px;border-radius:6px;background:var(--line-soft);overflow:hidden}
+#gameplan .gp-fbar > span{display:block;height:100%;border-radius:6px;background:var(--gp-orange)}
+#gameplan .gp-fn{font:600 13px var(--mono);white-space:nowrap}
+#gameplan .gp-goal{width:52px;min-height:30px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:600 13px var(--mono);padding:0 4px}
+#gameplan .gp-tsum{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#gameplan .gp-tday{margin:0 0 14px}
+#gameplan .gp-tstops{list-style:none;margin:10px 0 0;padding:0}
+#gameplan .gp-tstop{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,260px);gap:10px 16px;padding:12px 0 12px 12px;border-top:1px solid var(--line-soft);border-left:4px solid var(--rc)}
+#gameplan .gp-tstop:first-child{border-top:none}
+#gameplan .gp-tstop-main{min-width:0}
+#gameplan .gp-tstop-head{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+#gameplan .gp-tco{font:700 16px 'Roboto Condensed','Barlow Condensed',var(--sans)}
+#gameplan .gp-star{color:#C9A227}
+#gameplan .gp-auto{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#gameplan .gp-tppl{line-height:1.6}
+#gameplan .gp-tctl{display:flex;flex-direction:column;gap:6px;align-self:start}
+#gameplan .gp-tctl .gp-sel,#gameplan .gp-tctl .gp-in{width:100%}
+#gameplan .gp-tbook{font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--good-wash);color:var(--good)}
+@media (max-width:560px){
+  #gameplan .gp-tstop{grid-template-columns:1fr}
+  #gameplan .gp-play-row{grid-template-columns:1fr}
+  #gameplan .gp-plays{grid-template-columns:1fr}
+  #gameplan .gp-frow,#gameplan .gp-trow{grid-template-columns:96px minmax(0,1fr) auto}
+  #gameplan .gp-tab{padding:0 10px;font-size:14px}
+}

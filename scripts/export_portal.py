@@ -11,13 +11,22 @@ Usage: python3 -I scripts/export_portal.py <export dir> data/portal.json
   addedPeople/<id>.json    {name, company, ...} BusDev Map: people added by hand
 
 The map's "personal" collection (family, birthdays, how you met) is deliberately NOT exported:
-the GitHub site is public and those are private notes about other people.
+the GitHub site is public and those are private notes about other people. For the same reason
+scripts/public_strip.py removes people's email addresses, phone numbers and photos, and empties
+the contact log's notes, before anything is written.
 """
 import glob, json, os, sys
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from public_strip import scrub_key  # noqa: E402
+
+# Every portal data key is published (Dec 7 2026: the GitHub site mirrors the whole portal, salary included).
+# Projects, calendar, game plan, daily reports, Client Networks edits and the contact log pass through public_strip first:
+# people's email addresses, phone numbers and photos are removed, and contact-log notes are emptied.
 SYNC = ["bdp-opps", "bdp-contacts", "bdp-expenses", "bdp-expmeta", "bdp-goals", "bdp-kpis", "bdp-reports",
-        "bdp-weeks", "bdp-aop", "ib-ramp-plan-v1", "bdp-seed-ftp-v1"]
+        "bdp-weeks", "bdp-aop", "ib-ramp-plan-v1", "bdp-seed-ftp-v1",
+        "bdp-projects", "bdp-calendar", "bdp-gameplan", "bdp-cal-done", "bdp-pay", "bdp-cnet-edits", "bdp-cnet-logs"]
 
 
 def load(path):
@@ -53,7 +62,7 @@ def main():
             if meta.get("len") not in (None, len(val)):
                 missing.append(f"{key} (length {len(val)} != {meta.get('len')})")
                 continue
-            values[key] = val
+            values[key] = scrub_key(key, val)
     if missing:
         sys.exit("incomplete export, nothing written: " + ", ".join(missing))
     if not values:
